@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /find-pass
+Allow: /pass/
+Disallow: /admin/
+Disallow: /registration/
+Disallow: /meals/
+
+Sitemap: https://national-star-party.web.app/sitemap.xml

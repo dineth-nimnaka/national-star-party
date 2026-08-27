@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F7F7F5;
+    color: #1A3C2B;
+    letter-spacing: -0.01em;
+  }
+
+  /* Technical Hairline Grid Background */
+  body {
+    background-image: linear-gradient(to right, rgba(58, 58, 56, 0.08) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(58, 58, 56, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(26, 60, 43, 0.2);
+    color: #1A3C2B;
+  }
+
+  :focus-visible {
+    outline: 1px solid #1A3C2B;
+    outline-offset: 1px;
+  }
+}
+
+@layer components {
+  /* Technical Blueprint Flat Card: NO shadows, NO gradients, NO large border-radius */
+  .card {
+    @apply bg-[#F7F7F5] border border-[#1A3C2B]/20 rounded-sm p-6 shadow-none transition-none;
+  }
+
+  .tech-header {
+    @apply bg-[#F7F7F5] border-b border-[#1A3C2B]/20 sticky top-0 z-50;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2.5 font-mono text-xs uppercase tracking-wider transition-none select-none disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-[#1A3C2B] text-white border border-[#1A3C2B] hover:bg-[#1A3C2B]/90 font-bold;
+  }
+
+  .btn-secondary {
+    @apply btn bg-[#F7F7F5] text-[#1A3C2B] border border-[#1A3C2B]/30 hover:bg-[#1A3C2B]/5;
+  }
+
+  .btn-danger {
+    @apply btn bg-[#FF8C69] text-[#1A3C2B] border border-[#3A3A38] font-bold;
+  }
+
+  .input {
+    @apply w-full rounded-sm bg-[#F7F7F5] border border-[#1A3C2B]/30 px-3.5 py-2.5 font-mono text-xs text-[#1A3C2B] placeholder-[#1A3C2B]/40 focus:border-[#1A3C2B] outline-none transition-none;
+  }
+
+  .label {
+    @apply block font-mono text-[10px] font-bold uppercase tracking-widest text-[#1A3C2B]/80 mb-1.5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-sm px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider border border-[#1A3C2B]/20 bg-[#F7F7F5];
+  }
+}
+
+@layer utilities {
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .font-space {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+/* L-Shaped Corner Markers Component Helper */
+.corner-marker-container {
+  position: relative;
+}
+
+.corner-marker-tl {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #1A3C2B;
+  border-left: 2px solid #1A3C2B;
+}
+
+.corner-marker-tr {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #1A3C2B;
+  border-right: 2px solid #1A3C2B;
+}
+
+.corner-marker-bl {
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #1A3C2B;
+  border-left: 2px solid #1A3C2B;
+}
+
+.corner-marker-br {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid #1A3C2B;
+  border-right: 2px solid #1A3C2B;
+}
